@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>North Wales pop-up page</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#d8d0b4}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}</style>
+<script>
+/* the page is several full-screen passes: cap the resolution, and lower it while frames stay slow (throttled background frames don't count) */
+{ const real = devicePixelRatio; let cap = matchMedia('(pointer:coarse)').matches ? 1.5 : 2, n = 0, sum = 0, last = 0;
+  Object.defineProperty(window, 'devicePixelRatio', { get: () => Math.min(real, cap) });
+  const tick = (t) => { const d = t - last; last = t; if (window.__world && !__world.S.wait && d < 150) { sum += d; if (++n === 50) { if (sum / n > 25 && Math.min(real, cap) > 0.8) { cap = Math.max(0.8, Math.min(real, cap) - 0.25); dispatchEvent(new Event('resize')); } n = sum = 0; } } requestAnimationFrame(tick); };
+  requestAnimationFrame(tick); }
+addEventListener('error', (e) => parent.postMessage({ t: 'error', m: String(e.message || 'load') }, location.origin));
+addEventListener('unhandledrejection', (e) => parent.postMessage({ t: 'error', m: String(e.reason) }, location.origin));
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","papercraft/":"./"}}</script>
+</head><body><script type="module" src="scene.js"></script></body></html>

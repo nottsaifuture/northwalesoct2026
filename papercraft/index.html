@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>紙藝之旅｜北威爾斯 North Wales 2026</title>
+<meta name="description" content="北威爾斯五日之旅，一頁頁彈出嚟嘅立體紙藝書。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#34262a;--paper:#f7eed8;--paper2:#efe2c4;--red:#b93b31;--slate:#4c5468;--edge:#6b4f43;--lift:0 1px 0 #fff8e6 inset,0 2px 0 #cdb792,0 8px 18px rgba(60,32,24,.3);--f:"Fredoka","Chocolate Classical Sans","PingFang HK","Noto Sans HK",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#d8d0b4;color:var(--ink);font-family:var(--f)}
+button,a{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}[hidden]{display:none!important}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+.pc{background:var(--paper) radial-gradient(circle at 20% 10%,#fffaf0 0,transparent 55%);border:1.5px solid var(--edge);box-shadow:var(--lift)}
+header{position:fixed;z-index:3;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;pointer-events:none}header>*{pointer-events:auto}
+.tabs{display:flex;gap:5px}
+.tabs button{border:1.5px solid var(--edge);background:var(--paper2);box-shadow:var(--lift);border-radius:5px 5px 12px 12px;width:52px;padding:7px 0 6px;line-height:1.1;text-align:center;font-size:20px;font-weight:600;transform-origin:50% 0;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.tabs small{display:block;font-size:12px;font-weight:500}.tabs button[aria-current=true]{background:var(--red);color:#fff5e2;transform:translateY(5px)}
+.tools{display:flex;gap:6px}.tools>*{height:44px;min-width:44px;padding:0 12px;border-radius:10px;display:grid;place-items:center;text-decoration:none;font-size:15px;white-space:nowrap}
+#music[aria-pressed=true]{background:#e6b440}
+.dock{position:fixed;z-index:3;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:min(620px,calc(100% - 24px));translate:-50% 0;display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:end;perspective:900px;pointer-events:none}.dock>*{pointer-events:auto}
+.nav{height:48px;border-radius:50%;font-size:22px;line-height:1;padding:0}.nav:disabled{opacity:.45;cursor:default}
+#card{border-radius:8px;padding:12px 16px 12px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,1.5,.5,1);min-height:104px}
+#card.down{transform:rotateX(-88deg);visibility:hidden;transition:transform .25s ease-in,visibility 0s .25s}
+#card h1{font-size:21px;line-height:1.25;margin:0;font-weight:600;text-wrap:balance}#card h1 span{color:var(--red)}
+#card p{margin:4px 0 8px;font-size:15px;line-height:1.5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row a{font-size:14px;padding:7px 11px;border-radius:7px;background:var(--slate);color:#fff5e2;text-decoration:none}
+#play{margin-left:auto;border:1.5px solid var(--edge);background:var(--paper2);border-radius:7px;font-size:14px;padding:6px 11px}
+#gate,#turn{position:fixed;inset:0;z-index:5}
+#turn{z-index:4;background:var(--paper2);transform-origin:0 50%;display:grid;place-items:center;text-align:center;transition:transform .9s cubic-bezier(.6,.05,.3,1);box-shadow:0 0 60px rgba(50,25,20,.5);background-image:linear-gradient(90deg,rgba(80,50,35,.28),transparent 9%),radial-gradient(circle at 60% 40%,#fff6e0,transparent 65%)}
+#turn.open{transform:perspective(1800px) rotateY(-105deg);pointer-events:none;visibility:hidden;transition:transform .9s cubic-bezier(.6,.05,.3,1),visibility 0s .9s}
+#turn b{display:block;font-size:clamp(64px,16vw,132px);line-height:1;color:var(--red);font-weight:600}#turn span{display:block;font-size:clamp(20px,5vw,32px);margin-top:10px}#turn i{display:block;font-style:normal;margin-top:16px;font-size:15px;min-height:1.5em}
+#gate{background:rgba(52,32,28,.35);display:grid;place-items:center;padding:20px;transition:opacity .4s}#gate.off{opacity:0;pointer-events:none}
+#gate .pc{border-radius:12px;padding:28px 26px 24px;width:min(380px,100%);text-align:center}
+#gate h2{margin:0;font-size:38px;line-height:1.15;color:var(--red);font-weight:600}#gate h3{margin:2px 0 12px;font-size:19px;font-weight:500}#gate p{margin:0 0 18px;font-size:15px;line-height:1.6}
+#gate button{display:block;width:100%;min-height:50px;border-radius:10px;margin-top:10px;font-size:17px;border:1.5px solid var(--edge);background:var(--paper2)}#gate .go{background:var(--red);color:#fff5e2;font-weight:600}
+@media(max-width:640px){header{flex-direction:column-reverse;gap:8px}.tools{align-self:flex-end}.tabs{width:100%}.tabs button{flex:1;width:auto}.dock{grid-template-columns:1fr 1fr}.dock #card{grid-column:1/-1;order:-1}.nav{border-radius:12px}}
+@media(max-height:480px){#card{min-height:0;padding:8px 14px}#card p{display:none}#card h1{font-size:18px;margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){#card,#turn,.tabs button{transition:none!important}}
+</style>
+</head>
+<body>
+<iframe id="world" title="立體紙藝場景：拖動轉角度，撳一撳會摺起再彈出" allow="autoplay"></iframe>
+<header><nav class="tabs" aria-label="揀日子"></nav><div class="tools"><button class="pc" id="music" aria-pressed="false">♪ 音樂</button><a class="pc" href="../">返行程</a></div></header>
+<main class="dock"><button class="pc nav" id="prev" aria-label="上一站">‹</button>
+<section id="card" class="pc down" aria-live="polite"><h1></h1><p></p><div class="row"><a id="am" target="_blank" rel="noopener">Apple Maps</a><a id="gm" target="_blank" rel="noopener">Google Maps</a><button id="play"></button></div></section>
+<button class="pc nav" id="next" aria-label="下一站">›</button></main>
+<div id="turn"><div><b></b><span></span><i role="status"></i></div></div>
+<div id="gate"><div class="pc"><h2>北威爾斯</h2><h3>North Wales 紙藝之旅</h3><p>架紙車行到邊，景點就喺書頁彈出嚟。<br>拖動可以轉角度，撳一撳樹或者屋試吓。</p><button class="go">開始（有音樂）</button><button class="quiet">靜音開始</button></div></div>
+<script type="module">
+import { DAYS } from './trip.js';
+const $ = (s) => document.querySelector(s), fr = $('#world'), card = $('#card'), turn = $('#turn'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bgm = new Audio('../bgm.mp3?v=4'); bgm.loop = true; bgm.volume = .6; bgm.preload = 'none';
+let day = Math.min(5, Math.max(1, +new URLSearchParams(location.search).get('day') || 1)), stop = 0, playing = !calm, started = false, ready = false, timer = 0, want = 0;
+const world = () => fr.contentWindow?.__world;
+$('.tabs').innerHTML = DAYS.map((d, i) => `<button data-d="${i + 1}" aria-label="10月${d.d}日 星期${d.wd}">${d.d}<small>週${d.wd}</small></button>`).join('');
+function openPage() { if (!ready || !started) return; turn.classList.add('open'); const w = world(); w.setPlaying(playing); w.unlock(); w.begin(want); want = 0; }
+function load(d, first = 0) {
+  clearTimeout(timer); day = d; ready = false; stop = first; want = first; const D = DAYS[d - 1];
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-current', +b.dataset.d === d));
+  turn.querySelector('b').textContent = `${D.d}/10`; turn.querySelector('span').textContent = D.zh; turn.querySelector('i').textContent = '摺緊紙……'; turn.classList.remove('open'); card.classList.add('down'); sync();
+  timer = setTimeout(() => { fr.contentWindow.location.replace(`world.html?day=${d}`); history.replaceState(null, '', `?day=${d}`); timer = setTimeout(() => { if (!ready) turn.querySelector('i').textContent = '仲未開到？請檢查網絡，再重新整理。'; }, 25000); }, started && !calm ? 900 : 0);
+}
+function show(i) {
+  const s = DAYS[day - 1].stops[i]; stop = i; card.querySelector('h1').innerHTML = ''; card.querySelector('h1').append(s.zh + ' ', Object.assign(document.createElement('span'), { textContent: s.en })); card.querySelector('p').textContent = s.text;
+  $('#am').href = 'https://maps.apple.com/?q=' + encodeURIComponent(s.q); $('#gm').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.q); card.classList.remove('down'); sync();
+}
+function sync() { $('#play').textContent = playing ? '❚❚ 暫停' : '▶ 自動行'; $('#prev').disabled = day === 1 && stop === 0; $('#next').disabled = day === 5 && stop === DAYS[4].stops.length - 1; }
+function move(k) {
+  if (!ready || !started) return; const n = DAYS[day - 1].stops.length, t = stop + k;
+  if (t >= n) { if (day < 5) load(day + 1); return; } if (t < 0) { if (day > 1) load(day - 1, DAYS[day - 2].stops.length - 1); return; }
+  stop = t; card.classList.add('down'); world().go(t); sync();
+}
+addEventListener('message', (e) => {
+  if (e.origin !== location.origin || e.source !== fr.contentWindow) return; const m = e.data;
+  if (m.t !== 'error' && (m.day !== day || (m.t !== 'ready' && !ready))) return; /* the old page, still folding away */
+  if (m.t === 'ready') { ready = true; clearTimeout(timer); turn.querySelector('i').textContent = ''; openPage(); }
+  else if (m.t === 'stop') show(m.i); else if (m.t === 'leave') card.classList.add('down'); else if (m.t === 'key') move(m.k);
+  else if (m.t === 'end') { if (day < 5 && playing) load(day + 1); else { playing = false; sync(); } }
+  else if (m.t === 'error' && !ready) { clearTimeout(timer); turn.querySelector('i').textContent = '呢部機開唔到 3D 場景，請試另一個瀏覽器。'; console.error(m.m); }
+});
+const music = (on) => { if (on) bgm.play().then(() => $('#music').setAttribute('aria-pressed', 'true')).catch(() => {}); else { bgm.pause(); $('#music').setAttribute('aria-pressed', 'false'); } };
+const begin = (m) => { started = true; $('#gate').classList.add('off'); setTimeout(() => $('#gate').remove(), 450); if (m) music(true); openPage(); };
+$('#gate .go').onclick = () => begin(true); $('#gate .quiet').onclick = () => begin(false);
+$('#music').onclick = () => music(bgm.paused); $('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1);
+$('#play').onclick = () => { playing = !playing; world()?.setPlaying(playing); sync(); };
+$('.tabs').onclick = (e) => { const b = e.target.closest('button'); if (b && started) load(+b.dataset.d); };
+addEventListener('keydown', (e) => { if (e.code === 'ArrowRight') move(1); if (e.code === 'ArrowLeft') move(-1); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!bgm.paused) { bgm.pause(); bgm.was = true; } } else if (bgm.was) { bgm.was = false; bgm.play().catch(() => {}); } });
+load(day);
+</script>
+</body></html>
